@@ -3,10 +3,10 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@/components/*": ["./src/components/*"],
+      "@/components/*": ["src/component/*"],
       "@/lib/*": ["./src/lib/*"],
       "@/hooks/*": ["./src/hooks/*"],
-      "@/components/ui/*": ["./src/components/ui/*"],
+      "@/components/ui/*": ["src/component/ui/*"],
       "@/lib/utils/*": ["./src/lib/utils/*"]
     },
     "jsx": "react-jsx"

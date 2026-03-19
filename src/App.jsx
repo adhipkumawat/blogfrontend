@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
-import Data from './components/Data'
-import Show from './components/Show'
-import First from "./components/First";
-import Login from "./components/Login";
+import Data from './component/Data'
+import Show from './component/Show'
+import First from "./component/First";
+import Login from "./component/Login";
 
 
 function App() {
