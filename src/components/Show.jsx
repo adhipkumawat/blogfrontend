@@ -56,16 +56,13 @@ function Show() {
   };
 
   return (
-    <div className="p-10 bg-gradient-to-r from-gray-400 to-purple-500">
-<div className="flex flex-row justify-center gap-300">
-      <div className="text-6xl font-bold mb-5 text-center">Users List </div>
-     <div
-className="h-7 w-25 capitalize text-center bg-green-500 text-xl text-amber-50 cursor-pointer"
-onClick={() => navigate("/")}
->
-go back
-</div>   
-</div>
+    <div className="p-10  h-screen">
+<div className="flex flex-row justify-center gap-300 p-5">
+      <div className="text-5xl font-bold text-center"> <img src="https://img.icons8.com/external-xnimrodx-lineal-gradient-xnimrodx/64/external-vlog-stay-at-home-xnimrodx-lineal-gradient-xnimrodx.png" alt="external-vlog-stay-at-home-xnimrodx-lineal-gradient-xnimrodx"/> Akblog </div>
+     <div className="h-10 w-40 capitalize text-center bg-gradient-to-r from-gray-300 to-purple-300 text-xl text-black cursor-pointer rounded-2xl" onClick={() => navigate("/")}>
+     <h1 className="mt-2"> logout</h1>
+  </div>   
+  </div>
       {users.map((user) => (
         <div key={user._id} className="border p-4 mb-3 flex justify-between">
 
@@ -87,3 +84,8 @@ go back
 }
 
 export default Show;
+
+
+
+
+
