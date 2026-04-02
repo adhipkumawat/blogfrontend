@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+     "start": "vite preview",
     "lint": "eslint .",
     "preview": "vite preview"
+  
+
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
