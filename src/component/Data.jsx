@@ -21,7 +21,7 @@ function Data  ()  {
     })
    .then(result=>{
     console.log(result);
-     navigate("/show");  
+     navigate("/login");  
   })
     
   }
@@ -30,7 +30,7 @@ function Data  ()  {
     
       <div className="flex justify-center items-center h-screen " >
     
-      <div className="flex  bg-gradient-to-r from-gray-400 to-purple-500  p-8 rounded-3xl shadow-lg">
+      <div className="flex bg-black/20  p-8 rounded-3xl shadow-2xl">
 
         {/* Left Side Image */}
         <div className="w-150 h-150 bg-white rounded-2xl flex items-center justify-center">
@@ -39,7 +39,7 @@ function Data  ()  {
 
         {/* Right Side Form */}
         <div className="bg-white w-110 h-150 p-10 rounded-2xl ml-6" >
-           <h1 className="text-6xl font-bold mb-6 text-center"> Create <br/> account </h1>
+           <h1 onClick={()=>navigate("/login")} className="text-6xl font-bold mb-6 text-center"> Create <br/> account </h1>
                <form onSubmit={handleSubmit} className="mt-10">
                 <p className='mt-5 text-xl'> <input className='w-full bg-transparent border-b border-gray-300 focus:outline-none focus:border-purple-600 py-2 text-gray-800 placeholder-gray-400 transition' type="name" placeholder='First Name' onChange={(e)=>setFirstName(e.target.value)}/></p>
                 <p className='mt-2  text-xl'> <input className='w-full bg-transparent border-b border-gray-300 focus:outline-none focus:border-purple-600 py-2 text-gray-800 placeholder-gray-400 transition' type="name" placeholder='Last Name' onChange={(e)=>setLastName(e.target.value)}/></p>
