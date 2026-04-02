@@ -47,15 +47,18 @@ useEffect(() => {
 const [visibleCount, setVisibleCount] = useState(6);
   // ✅ MOVE HERE (inside component)
   useEffect(() => {
-    axios.get("${VITE_SOME_KEY}/api/posts/home")
-      .then(res => setBlogs(res.data))
+    axios.get(`${VITE_SOME_KEY}/api/posts/home`)
+      .then(res => {
+        const data = res.data;
+        setBlogs(Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : []);
+      })
       .catch(err => console.log(err));
   }, []);
 const filteredPosts = blogs.filter((post) => {
   const matchCategory =
     activeTab === "All" || post.category === activeTab;
 
-  const matchSearch =
+  const matchSearch = 
     post.title.toLowerCase().includes(search.toLowerCase()) ||
     post.subtitle?.toLowerCase().includes(search.toLowerCase());
 
