@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
 function Bloglist() {
+  const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   const [blogs, setBlogs] = useState([]);
 
   const fetchBlogs = async () => {
-  const res = await axios.get("http://localhost:5000/api/posts/user");
+  const res = await axios.get("${VITE_SOME_KEY}/api/posts/user");
   setBlogs(res.data);
 };
 
   const deleteBlog = async (id) => {
   try {
-    await axios.delete(`http://localhost:5000/api/posts/${id}`);
+    await axios.delete(`${VITE_SOME_KEY}/api/posts/${id}`);
 
     // update UI instantly
     setBlogs(blogs.filter(blog => blog._id !== id));
@@ -50,7 +50,7 @@ function Bloglist() {
               <td className='py-5  px-10 text-center'>{index +1}</td>
                <td className='py-5 px-10 text-center'>
   <img
-    src={`http://localhost:5000/uploads/${blog.image}`}
+    src={`${VITE_SOME_KEY}/uploads/${blog.image}`}
     alt="blog"
     className="w-20 h-14 object-cover rounded"
   />

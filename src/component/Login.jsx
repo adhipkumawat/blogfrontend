@@ -4,6 +4,7 @@ import axios from "axios";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 export default function Login() {
 const [showPassword, setShowPassword] = useState(false);
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
     const navigate = useNavigate()
   const [form, setForm] = useState({
     email: "",
@@ -21,7 +22,7 @@ const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
-    const result = await axios.post("http://localhost:5000/login", form);
+    const result = await axios.post("${VITE_SOME_KEY}/login", form);
 
     console.log("LOGIN RESPONSE:", result.data);
 

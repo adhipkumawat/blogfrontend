@@ -14,6 +14,7 @@ const [user, setUser] = useState(null);
 const [search, setSearch] = useState("");
 const [activeTab, setActiveTab] = useState("All");
 const [showPopup, setShowPopup] = useState(false);
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
 const [showMenu, setShowMenu] = useState(false);
 useEffect(() => {
   // ❌ If user is logged in → do nothing
@@ -46,7 +47,7 @@ useEffect(() => {
 const [visibleCount, setVisibleCount] = useState(6);
   // ✅ MOVE HERE (inside component)
   useEffect(() => {
-    axios.get("http://localhost:5000/api/posts/home")
+    axios.get("${VITE_SOME_KEY}/api/posts/home")
       .then(res => setBlogs(res.data))
       .catch(err => console.log(err));
   }, []);
@@ -189,7 +190,7 @@ const filteredPosts = blogs.filter((post) => {
 >
     <div className="overflow-hidden rounded-xl mb-4">
       <img 
-        src={`http://localhost:5000/uploads/${post.image}`} 
+        src={`${VITE_SOME_KEY}/uploads/${post.image}`} 
         alt={post.title}
         className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
       />

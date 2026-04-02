@@ -8,6 +8,7 @@ function EditProfile() {
   const [form, setForm] = useState({ name: "", email: "" });
   const [loading, setLoading] = useState(false);
 const [image, setImage] = useState(null);
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
 const [preview, setPreview] = useState(null);
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -47,7 +48,7 @@ const handleImageChange = (e) => {
       formData.append("avatar", image); // 👈 backend field name
     }
 
-    await fetch("http://localhost:5000/api/users/update", {
+    await fetch("${VITE_SOME_KEY}/api/users/update", {
       method: "PUT",
       headers: {
         Authorization: `Bearer ${token}`,

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 function ViewProfile() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -46,7 +46,7 @@ function ViewProfile() {
 
   {user?.avatar ? (
     <img
-      src={`http://localhost:5000/uploads/${user.avatar}?t=${Date.now()}`}
+      src={`${VITE_SOME_KEY}/uploads/${user.avatar}?t=${Date.now()}`}
       alt="avatar"
       className="w-full h-full object-cover"
     />

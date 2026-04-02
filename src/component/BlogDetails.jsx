@@ -6,13 +6,14 @@ function BlogDetails() {
   const { id } = useParams(); // 👈 get blog id
   const [blog, setBlog] = useState(null);
  const [comment, setComment] = useState("");
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
  const token = localStorage.getItem("token");
 
 const user = token
   ? JSON.parse(atob(token.split(".")[1]))
   : null;
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/posts/${id}`)
+    axios.get(`${VITE_SOME_KEY}/api/posts/${id}`)
       .then(res => setBlog(res.data))
       .catch(err => console.log(err));
   }, [id]);
@@ -21,7 +22,7 @@ const user = token
 
   try {
     await axios.delete(
-      `http://localhost:5000/api/posts/${id}/comment/${commentId}`,
+      `${VITE_SOME_KEY}/api/posts/${id}/comment/${commentId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -30,7 +31,7 @@ const user = token
     );
 
     // refresh blog
-    const res = await axios.get(`http://localhost:5000/api/posts/${id}`);
+    const res = await axios.get(`${VITE_SOME_KEY}/api/posts/${id}`);
     setBlog(res.data);
 
   } catch (err) {
@@ -49,7 +50,7 @@ const user = token
     const decoded = JSON.parse(atob(token.split(".")[1]));
 
     await axios.post(
-      `http://localhost:5000/api/posts/${id}/comment`,
+      `${VITE_SOME_KEY}/api/posts/${id}/comment`,
       {
         text: comment,
         user: decoded.email
@@ -59,7 +60,7 @@ const user = token
     setComment("");
 
     // refresh blog
-    const res = await axios.get(`http://localhost:5000/api/posts/${id}`);
+    const res = await axios.get(`${VITE_SOME_KEY}/api/posts/${id}`);
     setBlog(res.data);
   };
   if (!blog) return <h1 className="text-center mt-20">Loading...</h1>;
@@ -69,7 +70,7 @@ const user = token
       <h1 className="text-5xl text-center font-bold mt-10">{blog.title}</h1>
 
       <img
-        src={`http://localhost:5000/uploads/${blog.image}`}
+        src={`${VITE_SOME_KEY}/uploads/${blog.image}`}
         className="w-full h-250 object-cover mt-10"
       />
 

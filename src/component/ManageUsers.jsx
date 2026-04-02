@@ -3,6 +3,7 @@ import axios from "axios";
 
 function ManageUsers() {
   const [users, setUsers] = useState([]);
+   const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   const role = localStorage.getItem("role");
 
   useEffect(() => {
@@ -15,13 +16,13 @@ function ManageUsers() {
   }, []);
 
   const fetchUsers = async () => {
-    const res = await axios.get("http://localhost:5000/users");
+    const res = await axios.get("${VITE_SOME_KEY}/users");
     setUsers(res.data);
   };
 
   const changeRole = async (id, newRole) => {
     await axios.put(
-      `http://localhost:5000/updateRole/${id}`,
+      `${VITE_SOME_KEY}/updateRole/${id}`,
       { newRole },
       {
         headers: {
@@ -37,7 +38,7 @@ const deleteUser = async (id) => {
 
   try {
     await axios.delete(
-      `http://localhost:5000/api/users/${id}`,
+      `${VITE_SOME_KEY}/api/users/${id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`

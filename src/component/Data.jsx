@@ -9,11 +9,11 @@ function Data  ()  {
      const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
   const navigate = useNavigate();
-
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   const handleSubmit = (e)=>{
     e.preventDefault();
 
-    axios.post("http://localhost:5000/register",{
+    axios.post("${VITE_SOME_KEY}/register",{
       firstname:firstname,
       lastname:lastname,
       email:email,

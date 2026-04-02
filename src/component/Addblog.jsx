@@ -20,6 +20,7 @@ const [preview, setPreview] = useState(null);
   const [subtitle, setSubtitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
+   const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   const handleSubmit = async () => {
   try {
     const formData = new FormData();
@@ -29,7 +30,7 @@ const [preview, setPreview] = useState(null);
     formData.append("publishNow", publishNow);
     formData.append("image", image); // 🔥 THIS WAS MISSING
    formData.append("category", category);
-    axios.post("http://localhost:5000/api/posts", formData, {
+    axios.post("${VITE_SOME_KEY}/api/posts", formData, {
   headers: {
     Authorization: `Bearer ${localStorage.getItem("token")}`
   }

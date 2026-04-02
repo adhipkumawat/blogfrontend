@@ -12,6 +12,7 @@ function Show() {
  const role = localStorage.getItem("role");
 
   const [active, setActive] = useState("Dashboard");
+   const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
  const [open, setOpen] = useState(false);
 const [user, setUser] = useState(null);
  const navigate = useNavigate()
@@ -78,7 +79,7 @@ useEffect(() => {
 
   {user?.avatar ? (
     <img
-      src={`http://localhost:5000/uploads/${user.avatar}?t=${Date.now()}`}
+      src={`${VITE_SOME_KEY}/uploads/${user.avatar}?t=${Date.now()}`}
       alt="avatar"
       className="w-full h-full object-cover"
     />

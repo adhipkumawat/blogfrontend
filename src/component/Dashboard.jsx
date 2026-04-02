@@ -7,7 +7,7 @@ function Dashboard() {
   const navigate = useNavigate();
   const role = localStorage.getItem("role");
   const token = localStorage.getItem("token");
-
+ const VITE_SOME_KEY=import.meta.env.VITE_SOME_KEY;
   const [users, setUsers] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [blogCount, setBlogCount] = useState(0);
@@ -16,7 +16,7 @@ function Dashboard() {
   /* FETCH USERS */
   useEffect(() => {
     axios
-      .get("http://localhost:5000/users")
+      .get("${VITE_SOME_KEY}/users")
       .then((result) => setUsers(result.data))
       .catch((err) => console.log(err));
   }, []);
@@ -24,7 +24,7 @@ function Dashboard() {
   /* FETCH BLOGS */
   const fetchBlogs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/posts");
+      const res = await axios.get("${VITE_SOME_KEY}/api/posts");
       setBlogs(res.data);
 
       const published = res.data.filter((b) => b.status === "published").length;
@@ -48,7 +48,7 @@ function Dashboard() {
       return;
     }
     try {
-      await axios.delete(`http://localhost:5000/api/posts/${id}`, {
+      await axios.delete(`${VITE_SOME_KEY}/api/posts/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Post deleted successfully!");
@@ -145,7 +145,7 @@ function Dashboard() {
                 className="bg-white dark:bg-gray-900 rounded-2xl shadow p-4 flex flex-col gap-2"
               >
                 <img
-                  src={`http://localhost:5000/uploads/${blog.image}`}
+                  src={`${VITE_SOME_KEY}/uploads/${blog.image}`}
                   alt="blog"
                   className="w-full h-40 object-cover rounded-lg"
                 />
