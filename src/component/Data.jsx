@@ -13,7 +13,7 @@ function Data  ()  {
   const handleSubmit = (e)=>{
     e.preventDefault();
 
-    axios.post("${VITE_SOME_KEY}/register",{
+    axios.post(`${VITE_SOME_KEY}/register`,{
       firstname:firstname,
       lastname:lastname,
       email:email,

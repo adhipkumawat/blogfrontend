@@ -48,7 +48,7 @@ const handleImageChange = (e) => {
       formData.append("avatar", image); // 👈 backend field name
     }
 
-    await fetch("${VITE_SOME_KEY}/api/users/update", {
+    await fetch(`${VITE_SOME_KEY}/api/users/update`, {
       method: "PUT",
       headers: {
         Authorization: `Bearer ${token}`,

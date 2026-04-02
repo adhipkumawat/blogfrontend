@@ -16,7 +16,7 @@ function ManageUsers() {
   }, []);
 
   const fetchUsers = async () => {
-    const res = await axios.get("${VITE_SOME_KEY}/users");
+    const res = await axios.get(`${VITE_SOME_KEY}/users`);
     setUsers(res.data);
   };
 

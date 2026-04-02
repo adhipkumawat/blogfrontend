@@ -24,7 +24,7 @@ function Dashboard() {
   /* FETCH BLOGS */
   const fetchBlogs = async () => {
     try {
-      const res = await axios.get("${VITE_SOME_KEY}/api/posts");
+      const res = await axios.get(`${VITE_SOME_KEY}/api/posts`);
       setBlogs(res.data);
 
       const published = res.data.filter((b) => b.status === "published").length;

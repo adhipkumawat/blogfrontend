@@ -5,7 +5,7 @@ function Bloglist() {
   const [blogs, setBlogs] = useState([]);
 
   const fetchBlogs = async () => {
-  const res = await axios.get("${VITE_SOME_KEY}/api/posts/user");
+  const res = await axios.get(`${VITE_SOME_KEY}/api/posts/user`);
   setBlogs(res.data);
 };
 
