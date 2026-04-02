@@ -196,7 +196,7 @@ const filteredPosts = blogs.filter((post) => {
     </div>
 
     
-<div className="hover:underline text-xl cursor-pointer font-bold text-black mb-2 ml-3">
+<div className="hover:underline text-xl cursor-pointer font-semibold text-black mb-2 ml-3">
   {post.category}
 </div>
 
