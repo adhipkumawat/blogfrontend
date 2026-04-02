@@ -11,7 +11,7 @@ import Comments from "./component/Comments";
 import { Toaster } from "react-hot-toast";
 
 import ManageUsers from "./component/ManageUsers";
-import BlogDetails from "./component/Blogdetails";
+import BlogDetails from "./component/BlogDetails";
 import Editprofile from "./component/Editprofile";
 import Viewprofile from "./component/Viewprofile";
 
