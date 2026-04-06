@@ -12,11 +12,11 @@ function Dashboard() {
   const [blogs, setBlogs] = useState([]);
   const [blogCount, setBlogCount] = useState(0);
   const [draftCount, setDraftCount] = useState(0);
-
+const [commentCount, setCommentCount] = useState(0);
   /* FETCH USERS */
   useEffect(() => {
     axios
-      .get("${VITE_SOME_KEY}/users")
+      .get(`${VITE_SOME_KEY}/users`)
       .then((result) => setUsers(result.data))
       .catch((err) => console.log(err));
   }, []);
@@ -32,11 +32,17 @@ function Dashboard() {
 
       setBlogCount(published);
       setDraftCount(drafts);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+     let totalComments = 0;
+    res.data.forEach((post) => {
+      totalComments += post.comments?.length || 0;
+    });
 
+    setCommentCount(totalComments);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
   useEffect(() => {
     fetchBlogs();
   }, []);
@@ -101,7 +107,7 @@ function Dashboard() {
             className="w-12 h-12"
           />
           <div>
-            <p className="text-2xl font-bold">—</p>
+            <p className="text-2xl font-bold">{commentCount}</p>
             <p className="text-gray-500">Comments</p>
           </div>
         </motion.div>
