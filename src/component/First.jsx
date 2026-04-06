@@ -6,7 +6,7 @@ import axios from "axios"; // ✅ add this
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import { Highlighter } from "@/components/ui/highlighter"
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button"
-
+import { HiOutlineDocumentText } from "react-icons/hi";
 const CATEGORIES = ['All', 'Technology', 'Startup', 'Lifestyle', 'Finance'];
 
 function First() {
@@ -91,9 +91,23 @@ const filteredPosts = blogs.filter((post) => {
   ) : (
   
     <div className="relative flex flex-row gap-5">
-      <div className='cursor-pointer' onClick={()=>navigate("/show")}>
-    <img width="40" height="50" src="https://img.icons8.com/ios-filled/50/blog.png" alt="blog"/>
-      </div>
+      <div
+  onClick={() => navigate("/show")}
+  className="relative group flex items-center justify-center cursor-pointer"
+>
+  {/* ICON */}
+  <HiOutlineDocumentText className="text-2xl text-gray-700 dark:text-gray-200 transition-transform duration-300 group-hover:-translate-y-1" />
+
+  {/* UNDERLINE ANIMATION */}
+  <span className="absolute -bottom-1 w-0 h-[2px] bg-gray-800 dark:bg-gray-200 transition-all duration-300 group-hover:w-full"></span>
+
+  {/* TOOLTIP */}
+  <div className="absolute top-10 text-xs px-2 py-1 rounded-md 
+    bg-black text-white opacity-0 group-hover:opacity-100 
+    transition duration-300 whitespace-nowrap">
+    Blogs
+  </div>
+</div>
       <div
         onClick={() => setShowMenu(!showMenu)}
         className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 text-white flex items-center justify-center cursor-pointer"
@@ -134,8 +148,8 @@ const filteredPosts = blogs.filter((post) => {
 </div>
 
   </div>
-      <div className='h-200 w-400  ml-10 mt-10 '>
-        <div className='w-90 h-10 border-2 border-purple-600 flex ml-160 rounded-4xl justify-center mt-40'>
+     <div className='min-h-screen w-full max-w-7xl mx-auto px-4 mt-10'>
+        <div className='w-fit h-10 border-2 mx-auto border-purple-600 flex  rounded-4xl justify-center mt-40'>
             <h1 className='text-center text-xl capitalize mt-1 ml-3'>new : ai features intigrades </h1><img className='ml-3' width="35" height="64" src="https://img.icons8.com/nolan/64/star.png" alt="star"/></div>
       <h1 className='text-8xl capitalize text-center mt-5 font-bold bg-gradient-to-r from-gray-700 to-purple-600 bg-clip-text text-transparent'> your own blogging <br/> platform. </h1>
      <p className='text-center mt-5' >
@@ -252,7 +266,7 @@ const filteredPosts = blogs.filter((post) => {
           <input
             type="email"
             placeholder="Enter your email id"
-            className="w-150 sm:flex-1 px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 mt-15"
+            className="w-full max-w-xl sm:flex-1 px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 mt-15"
            ></input>
           <button
             type="submit"

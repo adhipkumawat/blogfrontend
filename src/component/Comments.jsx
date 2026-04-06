@@ -8,7 +8,7 @@ function Comments  ()  {
         <Button variant='outline' className='ml-130 '>Apporoved</Button>
         <Button variant='outline' className=''>Not Approved</Button>
     </div>
-    <div className='h-100 w-250 border-2 ml-20 rounded-2xl mt-5'>
+    <div className='h-100 border-2 ml-10 rounded-2xl mt-5'>
         
     </div>
     </div>

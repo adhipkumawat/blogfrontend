@@ -30,7 +30,7 @@ const [preview, setPreview] = useState(null);
     formData.append("publishNow", publishNow);
     formData.append("image", image); // 🔥 THIS WAS MISSING
    formData.append("category", category);
-    axios.post(`${VITE_SOME_KEY}/api/posts`, formData, {
+    await axios.post(`${VITE_SOME_KEY}/api/posts`, formData, {
   headers: {
     Authorization: `Bearer ${localStorage.getItem("token")}`
   }
