@@ -54,7 +54,7 @@ const handleSubmit = async (e) => {
     <div className="min-h-screen flex items-center justify-center">
       
       {/* Left Side */}
-      <div className=" w-1/2 items-center justify-center h-150 ml-35 border-8 bg-black/20 rounded-3xl">
+      <div className=" w-1/2 items-center justify-center h-140 ml-25 border-8 bg-black/20 rounded-3xl">
        <h1 className="mt-50 text-7xl capitalize text-center font-bold bg-gradient-to-r from-gray-700 to-purple-600 bg-clip-text text-transparent">welcome back !</h1>      
        <p className="text-center mt-8 text-2xl text-gray-500">Join us and organize you work quickly <br/> and conveniently. </p>
         <div className="flex justify-center gap-4 mt-25 ml-2">
@@ -67,9 +67,9 @@ const handleSubmit = async (e) => {
       {/* Right Side (Form) */}
       <div className="w-full md:w-1/2 flex items-center justify-center">
         
-        <div className="w-120 h-150 p-10 rounded-2xl shadow-xl bg-black/20 border-8">
+        <div className="w-120 h-140 p-10 rounded-2xl shadow-xl bg-black/20 border-8">
           <img className="ml-35" width="100" height="96" src="https://img.icons8.com/fluency/96/user-male-circle--v1.png" alt="user-male-circle--v1"/>
-          <h2 className="text-5xl font-bold mb-6 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-center">
             Login
           </h2>
 
@@ -77,7 +77,7 @@ const handleSubmit = async (e) => {
             
             {/* Email */}
             <div>
-              <label className="text-2xl">Email</label>
+              <label className="text-xl">Email</label>
               <input
                 type="email"
                 name="email"
@@ -91,7 +91,7 @@ const handleSubmit = async (e) => {
 
             {/* Password */}
          <div className="relative">
-  <label className="text-2xl">Password</label>
+  <label className="text-xl">Password</label>
 
   <input
     type={showPassword ? "text" : "password"}
@@ -115,7 +115,7 @@ const handleSubmit = async (e) => {
             {/* Button */}
             <button
               type="submit"
-              className="w-full py-2 bg-blue-500 rounded-lg text-xl text-white font-semibold hover:bg-blue-600 transition"
+              className="w-full py-2 bg-blue-500 rounded-lg  text-white font-semibold hover:bg-blue-600 transition"
             >
               Sign In
             </button>
@@ -123,7 +123,7 @@ const handleSubmit = async (e) => {
           </form>
 
           {/* Extra Links */}
-          <p className="text-xl mt-4 text-center">
+          <p className=" mt-4 text-center">
             Don’t have an account?{" "}
             <button onClick={()=>navigate("/data")} className="text-blue-700 cursor-pointer hover:underline">
               Sign up

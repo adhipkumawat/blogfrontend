@@ -149,9 +149,9 @@ const filteredPosts = blogs.filter((post) => {
 
   </div>
      <div className='min-h-screen w-full max-w-7xl mx-auto px-4 mt-10'>
-        <div className='w-fit h-10 border-2 mx-auto border-purple-600 flex  rounded-4xl justify-center mt-40'>
-            <h1 className='text-center text-xl capitalize mt-1 ml-3'>new : ai features intigrades </h1><img className='ml-3' width="35" height="64" src="https://img.icons8.com/nolan/64/star.png" alt="star"/></div>
-      <h1 className='text-8xl capitalize text-center mt-5 font-bold bg-gradient-to-r from-gray-700 to-purple-600 bg-clip-text text-transparent'> your own blogging <br/> platform. </h1>
+        <div className='w-fit h-9 border-2 mx-auto border-purple-600 flex  rounded-4xl justify-center mt-40'>
+            <h1 className='text-center capitalize mt-1 ml-3'>new : ai features intigrades </h1><img className='ml-3' width="35" height="64" src="https://img.icons8.com/nolan/64/star.png" alt="star"/></div>
+      <h1 className='text-7xl capitalize text-center mt-5 font-bold bg-gradient-to-r from-gray-700 to-purple-600 bg-clip-text text-transparent'> your own blogging <br/> platform. </h1>
      <p className='text-center mt-5' >
   <Highlighter action="underline" color="#FF9800">
   This is your space to think out loud, 
